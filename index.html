@@ -2,40 +2,88 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#120d2b">
-<meta name="description" content="Маленькое волшебное приключение, созданное специально для Зайки.">
-<title>Мир для моей Зайки ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171126">
+<meta name="description" content="Небольшой волшебный мир и письма для самой прекрасной девочки.">
+<title>Для моей Зайки ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="game">
-  <canvas id="world" aria-label="Трёхмерный волшебный мир"></canvas>
-  <div class="vignette"></div>
-  <header class="topbar">
-    <button class="glass icon-btn" id="menuBtn" aria-label="Меню">☰</button>
-    <div class="brand"><span>✦</span> Мир для моей Зайки</div>
-    <button class="glass inventory-btn" id="bagBtn">🎒 <b id="itemCount">0</b></button>
-  </header>
-  <section class="quest glass" id="questPanel">
-    <div class="quest-kicker">ТВОЁ ПРИКЛЮЧЕНИЕ <span id="areaName">Сад воспоминаний</span></div>
-    <div class="quest-title" id="questTitle">Найди три волшебных огонька</div>
-    <div class="progress"><i id="progressBar"></i></div>
-    <div class="quest-foot"><span id="progressText">0 из 3 найдено</span><span id="worldPercent">0%</span></div>
-  </section>
-  <div class="hint glass" id="hint">Исследуй сад. Подойди к сияющим огонькам!</div>
-  <div class="interact-wrap"><button id="interact" class="interact" disabled>✦ <span>Взаимодействовать</span></button></div>
-  <div class="mobile-controls" id="mobileControls">
-    <div class="joystick" id="joystick"><div class="joy-base"></div><div class="joy-knob" id="joyKnob"></div></div>
-    <div class="action-stack"><button id="jumpBtn" class="action">↑</button><button id="runBtn" class="action">»</button></div>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="site-header">
+  <a class="wordmark" href="#home"><span class="wordmark-mark">✳</span> для моей зайки</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+  <nav class="site-nav" id="siteNav">
+    <a href="#little-world">Наш мир</a><a href="#memories">Моменты</a><a href="#letters">Письма</a><a href="#ending">Самое главное</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow"><span></span> маленький мир, созданный с любовью</p>
+    <h1>Для самой прекрасной<br><em>девочки в моей жизни.</em></h1>
+    <p class="hero-sub">Здесь спрятано немного тепла, наши смешные моменты и несколько слов, которые я давно хотел тебе оставить.</p>
+    <a class="primary-link" href="#little-world">Заглянуть внутрь <span>↘</span></a>
   </div>
-  <div class="mini-hud"><span>♡ <b id="heartCount">0</b></span><span>✦ <b id="starCount">0</b></span></div>
-  <div class="modal hidden" id="modal"><div class="modal-card glass"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
-  <div class="toast" id="toast"></div>
-  <div class="loading" id="loading"><div class="loading-orb">✦</div><h1>Мир для моей Зайки</h1><p>Волшебство уже просыпается…</p></div>
+  <div class="hero-art" aria-label="Абстрактный сияющий объёмный мир">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+    <div class="planet planet-back"></div><div class="planet planet-main"><span>♡</span></div>
+    <div class="planet planet-small"></div><div class="glass-moon"></div>
+    <i class="spark s1">✦</i><i class="spark s2">✧</i><i class="spark s3">✦</i><i class="spark s4">·</i>
+    <div class="art-caption">a little universe<br><small>just for you</small></div>
+  </div>
+  <div class="hero-bottom"><span>ЛИСТАЙ НЕ СПЕША</span><span class="scroll-line"></span><span>01 — 04</span></div>
+</section>
+<section class="intro section-wrap" id="little-world">
+  <div class="section-label">01 / НЕБОЛЬШОЙ МИР</div>
+  <div class="intro-grid">
+    <div><h2>Не нужно никуда<br>торопиться.</h2><p class="muted">Просто нажимай на то, что откликается. Здесь есть маленькие сюрпризы, которые открываются не сразу.</p></div>
+    <div class="depth-card" id="depthCard">
+      <div class="depth-glow"></div><div class="depth-ring"></div><div class="depth-heart">♡</div>
+      <p>всё это —<br><em>для тебя</em></p><span class="depth-star">✦</span>
+    </div>
+  </div>
+  <div class="tiny-note"><span>✧</span> Некоторые вещи лучше открывать самой.</div>
+</section>
+<section class="memories section-wrap" id="memories">
+  <div class="section-label">02 / НАШИ МОМЕНТЫ</div>
+  <div class="section-heading"><h2>Маленькие вещи,<br><em>которые помнятся.</em></h2><p>Наведи или нажми на карточку — у каждой есть своя история.</p></div>
+  <div class="memory-grid">
+    <button class="memory-card memory-one" data-memory="computer"><span class="memory-number">01</span><span class="memory-art">⌁</span><span class="memory-title">Урок информатики</span><span class="memory-hint">открыть воспоминание ↗</span></button>
+    <button class="memory-card memory-two" data-memory="phrase"><span class="memory-number">02</span><span class="memory-art">“ ”</span><span class="memory-title">Ептыкыдык</span><span class="memory-hint">открыть воспоминание ↗</span></button>
+    <button class="memory-card memory-three" data-memory="smile"><span class="memory-number">03</span><span class="memory-art">☼</span><span class="memory-title">Ещё одна улыбка</span><span class="memory-hint">маленький сюрприз ↗</span></button>
+  </div>
+</section>
+<section class="letters-section section-wrap" id="letters">
+  <div class="section-label">03 / ПОЧТА ДЛЯ ТЕБЯ</div>
+  <div class="section-heading"><h2>Несколько писем.<br><em>Открывай в своём темпе.</em></h2><p>Короткие записки на разные случаи. Каждая — маленький конверт.</p></div>
+  <div class="letter-grid">
+    <button class="letter-card" data-letter="one"><span class="stamp">♡</span><span class="letter-tag">ПИСЬМО № 01</span><strong>Когда захочется улыбнуться</strong><span class="letter-open">Открыть конверт <b>↗</b></span></button>
+    <button class="letter-card letter-lilac" data-letter="two"><span class="stamp">✦</span><span class="letter-tag">ПИСЬМО № 02</span><strong>О том, какая ты</strong><span class="letter-open">Открыть конверт <b>↗</b></span></button>
+    <button class="letter-card letter-blue" data-letter="three"><span class="stamp">☾</span><span class="letter-tag">ПИСЬМО № 03</span><strong>На спокойный вечер</strong><span class="letter-open">Открыть конверт <b>↗</b></span></button>
+  </div>
+</section>
+<section class="final-section" id="ending">
+  <div class="final-orb"><span>♡</span><i>✦</i></div>
+  <p class="eyebrow">САМОЕ ГЛАВНОЕ</p>
+  <h2>И всё-таки есть<br><em>кое-что важнее.</em></h2>
+  <p class="final-sub">Одно последнее письмо. Оно не прячется за сложными загадками.</p>
+  <button class="final-button" id="finalOpen">Открыть самое важное <span>♡</span></button>
+  <footer>Навсегда твой <span>♥</span></footer>
+</section>
+</main>
+<div class="modal" id="modal" aria-hidden="true">
+ <div class="modal-backdrop" data-close></div>
+ <article class="letter-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+  <div class="modal-symbol" id="modalSymbol">♡</div><p class="modal-kicker" id="modalKicker">НЕБОЛЬШАЯ ЗАПИСКА</p>
+  <h2 id="modalTitle"></h2><div class="modal-body" id="modalBody"></div>
+  <p class="modal-sign" id="modalSign">Навсегда твой ♡</p>
+ </article>
 </div>
-<script type="module" src="game.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>
