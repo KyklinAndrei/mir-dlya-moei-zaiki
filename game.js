@@ -77,6 +77,15 @@ for(const d of landmarkData){
 }
 
 
+
+const realmNames=['Озёрная звезда','Замковый огонёк','Звезда созвездия','Облачная искорка','Цветочная звезда','Секретный огонёк'];
+landmarkData.forEach((d,i)=>{
+ for(let j=0;j<3;j++){
+  const a=(j/3)*Math.PI*2;
+  collectible(d.p[0]+Math.cos(a)*2.8,d.p[1]+Math.sin(a)*2.8,j===2&&i===5?'heart':'star',realmNames[i]);
+ }
+});
+
 for(const d of landmarkData){
  const back=new THREE.Group();back.position.set(d.p[0],0,d.p[1]+3.1);scene.add(back);
  addMesh(new THREE.TorusGeometry(.78,.1,8,20),portalMat,back,0,1.05,0);
