@@ -14,3 +14,7 @@
  .mini-hud{right:12px;bottom:94px;padding:7px 10px}
  .modal-card{max-height:88dvh;padding:20px 18px}
 }
+
+.choice-list{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
+.modal-card .choice{display:block;width:100%;margin:0;padding:12px 14px;text-align:center;border:1px solid #ffffff35;box-shadow:0 6px 18px #120a3555}
+.modal-card .choice:active{transform:scale(.98)}
