@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120d2b">
+<meta name="description" content="Маленькое волшебное приключение, созданное специально для Зайки.">
+<title>Мир для моей Зайки ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="world" aria-label="Трёхмерный волшебный мир"></canvas>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <button class="glass icon-btn" id="menuBtn" aria-label="Меню">☰</button>
+    <div class="brand"><span>✦</span> Мир для моей Зайки</div>
+    <button class="glass inventory-btn" id="bagBtn">🎒 <b id="itemCount">0</b></button>
+  </header>
+  <section class="quest glass" id="questPanel">
+    <div class="quest-kicker">ТВОЁ ПРИКЛЮЧЕНИЕ <span id="areaName">Сад воспоминаний</span></div>
+    <div class="quest-title" id="questTitle">Найди три волшебных огонька</div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="quest-foot"><span id="progressText">0 из 3 найдено</span><span id="worldPercent">0%</span></div>
+  </section>
+  <div class="hint glass" id="hint">Исследуй сад. Подойди к сияющим огонькам!</div>
+  <div class="interact-wrap"><button id="interact" class="interact" disabled>✦ <span>Взаимодействовать</span></button></div>
+  <div class="mobile-controls" id="mobileControls">
+    <div class="joystick" id="joystick"><div class="joy-base"></div><div class="joy-knob" id="joyKnob"></div></div>
+    <div class="action-stack"><button id="jumpBtn" class="action">↑</button><button id="runBtn" class="action">»</button></div>
+  </div>
+  <div class="mini-hud"><span>♡ <b id="heartCount">0</b></span><span>✦ <b id="starCount">0</b></span></div>
+  <div class="modal hidden" id="modal"><div class="modal-card glass"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast"></div>
+  <div class="loading" id="loading"><div class="loading-orb">✦</div><h1>Мир для моей Зайки</h1><p>Волшебство уже просыпается…</p></div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
