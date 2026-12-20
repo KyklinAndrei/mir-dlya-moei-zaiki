@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: 22
       - name: Check JavaScript syntax
-        run: node --check --input-type=module < game.js
+        run: node --check --input-type=module < site.js
