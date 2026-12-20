@@ -45,6 +45,37 @@ for(let i=0;i<6;i++){let a=i/6*Math.PI*2,x=Math.cos(a)*11,z=Math.sin(a)*11;let g
 // Последний портал появляется только после пяти найденных звёзд.
 const finalPortal=new THREE.Group();finalPortal.position.set(18,0,0);finalPortal.visible=false;scene.add(finalPortal);addMesh(new THREE.TorusGeometry(1.35,.16,10,32),new THREE.MeshStandardMaterial({color:0xffa9df,emissive:0xff4fae,emissiveIntensity:2}),finalPortal,0,1.5,0);addMesh(new THREE.CylinderGeometry(1,.9,.12,32),goldMat,finalPortal,0,.08,0);portals.push({g:finalPortal,name:'Тайный волшебный сад',desc:'Последний сюрприз',index:6});
 let found=0,hearts=0,stars=0,near=null,zone=0,move={x:0,y:0},jump=0,run=false,velY=0,last=0;
+
+// Distinct landmarks make every portal lead to a recognizable place.
+const landmarkData=[
+ {p:[-10,-13],color:0x79a8a0,kind:'lake'},
+ {p:[12,-12],color:0xb18acb,kind:'castle'},
+ {p:[15,12],color:0x9a8fe0,kind:'stars'},
+ {p:[-2,18],color:0x9ac7e8,kind:'cloud'},
+ {p:[-16,10],color:0xe9a4c8,kind:'flowers'},
+ {p:[-18,-10],color:0xff9bcf,kind:'secret'}
+];
+for(const d of landmarkData){
+ const islandMat=mat(d.color,.72);
+ const disk=addMesh(new THREE.CylinderGeometry(5.2,5.8,1,32),islandMat,scene,d.p[0],-.15,d.p[1]);
+ const rim=addMesh(new THREE.TorusGeometry(5.1,.12,8,32),goldMat,scene,d.p[0],.42,d.p[1]);rim.rotation.x=Math.PI/2;
+ if(d.kind==='lake'){
+   addMesh(new THREE.CircleGeometry(3.5,32),new THREE.MeshPhysicalMaterial({color:0x5caed1,roughness:.18,metalness:.18,transparent:true,opacity:.8}),scene,d.p[0],.39,d.p[1]).rotation.x=-Math.PI/2;
+   for(let j=0;j<4;j++)addMesh(new THREE.ConeGeometry(.5,1.8,7),leafMat,scene,d.p[0]-3+j*2,.8,d.p[1]-3);
+ } else if(d.kind==='castle'){
+   addMesh(new THREE.BoxGeometry(3.4,3,2.4),mat(0x9a79b8),scene,d.p[0],1.7,d.p[1]);
+   for(let j of [-1,1]){addMesh(new THREE.CylinderGeometry(.45,.55,4,8),pinkMat,scene,d.p[0]+j*1.6,2,d.p[1]);addMesh(new THREE.ConeGeometry(.6,1.3,8),goldMat,scene,d.p[0]+j*1.6,4.6,d.p[1]);}
+ } else if(d.kind==='stars'){
+   for(let j=0;j<7;j++){const s=addMesh(new THREE.OctahedronGeometry(.35),goldMat,scene,d.p[0]+Math.cos(j/7*Math.PI*2)*3,1.2+Math.sin(j)*.8,d.p[1]+Math.sin(j/7*Math.PI*2)*3);s.userData.float=j;}
+ } else if(d.kind==='cloud'){
+   for(let j=0;j<5;j++)addMesh(new THREE.SphereGeometry(1.05,10,8),new THREE.MeshStandardMaterial({color:0xe2dfff,roughness:.95}),scene,d.p[0]-2+j,1.1+(j%2)*.35,d.p[1]);
+ } else if(d.kind==='flowers'){
+   for(let j=0;j<18;j++){const a=j/18*Math.PI*2;addMesh(new THREE.SphereGeometry(.22,8,6),j%2?pinkMat:goldMat,scene,d.p[0]+Math.cos(a)*3,.8,d.p[1]+Math.sin(a)*3);}
+ } else {
+   for(let j=0;j<8;j++){const a=j/8*Math.PI*2;addMesh(new THREE.SphereGeometry(.16,8,6),new THREE.MeshBasicMaterial({color:0xffc7ec}),scene,d.p[0]+Math.cos(a)*3,1.4+Math.sin(j)*.5,d.p[1]+Math.sin(a)*3);}
+ }
+}
+
 const $=s=>document.querySelector(s),toast=t=>{let el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),1900)};
 function updateHud(){$('#itemCount').textContent=found+hearts;$('#starCount').textContent=stars;$('#heartCount').textContent=hearts;$('#progressText').textContent=found+' из 3 найдено';$('#progressBar').style.width=Math.min(found/3*100,100)+'%';$('#worldPercent').textContent=Math.round(found/3*100)+'%'}
 function modal(title,body,button='Продолжить',cb=()=>{}){$('#modalContent').innerHTML='<div class="big-emoji">✨</div><h2>'+title+'</h2><p>'+body+'</p><button class="primary" id="modalAction">'+button+'</button>';$('#modal').classList.remove('hidden');$('#modalAction').onclick=()=>{$('#modal').classList.add('hidden');cb()}}
@@ -66,7 +97,8 @@ $('#jumpBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(player.po
 $('#bagBtn').onclick=()=>modal('Твой волшебный рюкзачок','⭐ Звёзды: '+stars+'<br>💗 Сердечки: '+hearts+'<br>🌸 Цветы и сувениры: '+found+'<br><br>Каждая находка хранит частичку этого приключения.','Закрыть');
 $('#menuBtn').onclick=()=>modal('Маленькое путешествие','Телефон: левый джойстик — ходьба, ↑ — прыжок, » — бег. Компьютер: WASD или стрелки — движение, Shift — бег, пробел — прыжок. Подойди к предмету или порталу и нажми «Взаимодействовать». Прогресс сохраняется на этом устройстве.','Продолжить');
 const save=()=>localStorage.setItem('zaika3d-save',JSON.stringify({found:items.filter(i=>i.found).map(i=>items.indexOf(i)),stars,hearts}));try{let s=JSON.parse(localStorage.getItem('zaika3d-save')||'null');if(s){for(let i of s.found||[]){if(items[i]){items[i].found=true;items[i].group.visible=false;found++}}stars=s.stars||0;hearts=s.hearts||0;updateHud()}}catch{}
-const keys=new Set();addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D',' '].includes(e.key))e.preventDefault();keys.add(e.key.toLowerCase());if(e.key===' '&&player.position.y<.03)velY=6.8});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));\nfunction animate(t){requestAnimationFrame(animate);let dt=Math.min((t-last)/1000||.016,.04);last=t;const kx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),ky=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);const mx=THREE.MathUtils.clamp(move.x+kx,-1,1),my=THREE.MathUtils.clamp(move.y+ky,-1,1);
+const keys=new Set();addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D',' '].includes(e.key))e.preventDefault();keys.add(e.key.toLowerCase());if(e.key===' '&&player.position.y<.03)velY=6.8});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+function animate(t){requestAnimationFrame(animate);let dt=Math.min((t-last)/1000||.016,.04);last=t;const kx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),ky=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);const mx=THREE.MathUtils.clamp(move.x+kx,-1,1),my=THREE.MathUtils.clamp(move.y+ky,-1,1);
 let forward=new THREE.Vector3(-Math.sin(player.rotation.y),0,-Math.cos(player.rotation.y)),right=new THREE.Vector3(Math.cos(player.rotation.y),0,-Math.sin(player.rotation.y));let direction=forward.clone().multiplyScalar(-my).add(right.multiplyScalar(mx));if(direction.lengthSq()>.01){direction.normalize();let target=Math.atan2(-direction.x,-direction.z);let diff=Math.atan2(Math.sin(target-player.rotation.y),Math.cos(target-player.rotation.y));player.rotation.y+=diff*Math.min(1,dt*10);let speed=(run||keys.has('shift'))?7:4;player.position.addScaledVector(direction,speed*dt);player.userData.walk=(player.userData.walk||0)+dt*speed*2;player.children[0].position.y=.72+Math.sin(player.userData.walk)*.045;player.children[0].rotation.z=Math.sin(player.userData.walk)*.07}else player.children[0].rotation.z*=.9;
 velY-=17*dt;player.position.y=Math.max(0,player.position.y+velY*dt);if(player.position.y===0)velY=0;
 player.position.x=THREE.MathUtils.clamp(player.position.x,-36,36);player.position.z=THREE.MathUtils.clamp(player.position.z,-36,36);
